@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Available Buses</h1>
+<p class="subtitle">Search and book your journey.</p>
+
+<div class="cards">
+{% for bus in buses %}
+<div class="card">
+    <h2>{{ bus.bus_name }}</h2>
+    <p><b>{{ bus.source }}</b> → <b>{{ bus.destination }}</b></p>
+    <p>Date: {{ bus.travel_date }}</p>
+    <p>Departure: {{ bus.departure }}</p>
+    <p>Seats available: {{ bus.seats }}</p>
+    <p class="fare">₹{{ "%.2f"|format(bus.fare) }}</p>
+    {% if session.get('user_id') %}
+        <a class="button" href="{{ url_for('book', bus_id=bus.id) }}">Book Ticket</a>
+    {% else %}
+        <a class="button" href="{{ url_for('login') }}">Login to Book</a>
+    {% endif %}
+</div>
+{% endfor %}
+</div>
+{% endblock %}

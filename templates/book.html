@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-box">
+<h1>Book Ticket</h1>
+<p><b>{{ bus.bus_name }}</b></p>
+<p>{{ bus.source }} → {{ bus.destination }}</p>
+<p>{{ bus.travel_date }} | {{ bus.departure }}</p>
+<p>Fare per seat: ₹{{ "%.2f"|format(bus.fare) }}</p>
+<p>Available seats: {{ bus.seats }}</p>
+
+<form method="post">
+    <input name="passenger_name" placeholder="Passenger name" required>
+    <input type="number" name="seats" min="1" max="{{ bus.seats }}" placeholder="Number of seats" required>
+    <button type="submit">Confirm Booking</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Bookings</h1>
+{% if bookings %}
+<div class="cards">
+{% for booking in bookings %}
+<div class="card">
+    <h2>{{ booking.bus_name }}</h2>
+    <p>{{ booking.source }} → {{ booking.destination }}</p>
+    <p>Passenger: {{ booking.passenger_name }}</p>
+    <p>Seats: {{ booking.seats }}</p>
+    <p>Travel: {{ booking.travel_date }} at {{ booking.departure }}</p>
+    <p class="fare">Total: ₹{{ "%.2f"|format(booking.total_fare) }}</p>
+    <form method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+        <button class="danger" type="submit">Cancel Booking</button>
+    </form>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p>No bookings yet.</p>
+{% endif %}
+{% endblock %}
